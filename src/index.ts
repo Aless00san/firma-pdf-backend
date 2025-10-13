@@ -1,9 +1,10 @@
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import dotenv from "dotenv";
-import express from "express";
+import express, { Request, Response, NextFunction } from "express";
 import docRoutes from "./routes/documents.routes";
 import userRoutes from "./routes/users.routes";
+import multer from "multer";
 
 dotenv.config();
 const app = express();
@@ -27,6 +28,22 @@ app.use("/users", userRoutes);
 // Test route
 app.get("/", (req, res) => {
   res.send("Server running with Node + TS + Express!");
+});
+
+app.use((err: unknown, req: Request, res: Response, next: NextFunction) => {
+  if (err instanceof multer.MulterError) {
+    if (err.code === "LIMIT_FILE_SIZE") {
+      return res.status(413).json({
+        error: "The file exceeds the limit of 50MB",
+        type: "file_too_large",
+      });
+    }
+
+    return res.status(400).json({
+      error: `Error de subida: ${err.message}`,
+      type: err.code,
+    });
+  }
 });
 
 // Start server
