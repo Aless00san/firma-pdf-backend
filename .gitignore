@@ -10,3 +10,5 @@ db.sqlite
 /dist
 
 /storage/signatures
+
+.env
