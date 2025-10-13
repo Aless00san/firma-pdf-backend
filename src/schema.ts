@@ -3,6 +3,7 @@ import { sqliteTable, text } from "drizzle-orm/sqlite-core";
 export const users = sqliteTable("users", {
   id: text("id").primaryKey(), // UUID
   email: text("email").notNull().unique(),
+  emailHash: text("email_hash").notNull().unique(),
   password: text("password").notNull(), // Hashed password
   createdAt: text("created_at").default(new Date().toISOString()),
 });
